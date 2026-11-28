@@ -6,7 +6,7 @@
 
 ## 1. Alcance y relación con la arquitectura base
 
-El catálogo piloto toma el caso de la tienda de tecnología y hogar de la Actividad 2. Es un servicio sin estado, con una página web, una API JSON y una ruta de salud. Las pruebas cubren el contrato del catálogo y la respuesta HTTP. El piloto permite comprobar cambios pequeños y detectar regresiones antes de publicar una imagen. Los escenarios de carga de temporada, carrito, pagos y recomendaciones corresponden a fases posteriores.
+El catálogo piloto toma el caso de la tienda de tecnología y hogar de la Actividad 2. Es un servicio sin estado, con una página web, una API JSON y una ruta de salud. El catálogo filtra productos por Tecnología, Hogar y Ropa. Las pruebas cubren el contrato del catálogo y la respuesta HTTP. El piloto permite comprobar cambios pequeños y detectar regresiones antes de publicar una imagen. Los escenarios de carga de temporada, carrito, pagos y recomendaciones corresponden a fases posteriores.
 
 El diseño original usaba GitHub Actions para integrar y publicar imágenes. En este laboratorio, GitHub Actions se encarga de la integración y Jenkins define el empaquetado y publicación que pide la guía. Se conserva GitHub Container Registry (GHCR). La referencia OCI por digest permite que un repositorio GitOps fije exactamente el contenido que consumirían Argo CD y Kubernetes, con independencia del proveedor. En la arquitectura objetivo, Argo Rollouts y Prometheus controlan el canary, y Kubernetes escala réplicas y nodos. Esa operación, k6, Trivy, Dependabot, Unleash y las herramientas transversales siguen descritas en la Actividad 2.
 

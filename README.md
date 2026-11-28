@@ -4,7 +4,7 @@ Laboratorio técnico de Fundamentos DevOps · Universidad de La Sabana
 
 Jean Luis Guerra Hernández y Sarah Cano Balanta
 
-El piloto representa el servicio de catálogo de una tienda de tecnología y hogar. Muestra tres productos en pesos colombianos y permite filtrarlos por categoría. La interfaz, la API y el endpoint de salud funcionan en un único servicio HTTP y con datos de ejemplo.
+El piloto representa el servicio de catálogo de una tienda de tecnología y hogar. Muestra cuatro productos en pesos colombianos y permite filtrarlos por Tecnología, Hogar o Ropa. La interfaz, la API y el endpoint de salud funcionan en un único servicio HTTP y con datos de ejemplo.
 
 ## 1. Ejecutar el piloto
 
@@ -18,7 +18,7 @@ npm run validate
 npm start
 ```
 
-Abre [el catálogo local](http://localhost:3000). La API está en `GET /api/products`, acepta `?category=tecnologia` y `?category=hogar`, y devuelve HTTP 400 para una categoría inválida. `GET /health` devuelve `{"status":"ok"}`. El puerto se puede configurar con la variable `PORT`.
+Abre [el catálogo local](http://localhost:3000). La API está en `GET /api/products`, acepta `?category=tecnologia`, `?category=hogar` y `?category=ropa`, y devuelve HTTP 400 para una categoría inválida. `GET /health` devuelve `{"status":"ok"}`. El puerto se puede configurar con la variable `PORT`.
 
 ## 2. Ver el CI en GitHub Actions
 
