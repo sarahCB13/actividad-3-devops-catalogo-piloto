@@ -2,7 +2,7 @@
 
 Laboratorio técnico de Fundamentos DevOps · Universidad de La Sabana
 
-Sarah Cano Balanta
+Jean Luis Guerra Hernández y Sarah Cano Balanta
 
 El piloto representa el servicio de catálogo de una tienda de tecnología y hogar. Muestra tres productos en pesos colombianos y permite filtrarlos por categoría. La interfaz, la API y el endpoint de salud funcionan en un único servicio HTTP y con datos de ejemplo.
 

@@ -1,6 +1,6 @@
 # Documentación técnica · Actividad 3
 
-**Autora:** Sarah Cano Balanta
+**Integrantes:** Jean Luis Guerra Hernández y Sarah Cano Balanta
 
 **Curso:** Fundamentos DevOps · Universidad de La Sabana
 
