@@ -37,7 +37,7 @@ flowchart LR
 
 ## 3. Definición de entrega con Jenkins
 
-El Jenkinsfile está pensado para un job **Pipeline script from SCM** con Git, un agente Linux etiquetado `docker`, Docker CLI con acceso al daemon, y los complementos Pipeline, Git y Credentials Binding. El job apunta al repositorio, a la rama `*/main` y al archivo `Jenkinsfile`. Para un repositorio privado, configura en el SCM credenciales de lectura.
+El [Jenkinsfile](../Jenkinsfile) contiene la definición declarativa del pipeline. La configuración prevista es un job **Pipeline script from SCM** para la rama `*/main`, con un agente Linux de etiqueta `docker` y acceso a Git y Docker. Se requieren los complementos Pipeline, Git y Credentials Binding.
 
 | Stage | Comportamiento |
 | --- | --- |
@@ -46,6 +46,10 @@ El Jenkinsfile está pensado para un job **Pipeline script from SCM** con Git, u
 | Publicar imagen en GHCR | Se ejecuta solo con `PUBLICAR=true`. Usa credenciales de Jenkins, emite el digest y archiva `imagen-publicada.txt`. Utiliza la referencia por digest en la promoción GitOps porque una etiqueta de registro puede reasignarse. |
 
 **Contrato de publicación.** La etapa requiere `PUBLICAR=true`, la ruta de destino en `IMAGEN_GHCR` y el SHA completo de un `push` exitoso de `main` en `SHA_VALIDADO`. La verificación del estado de CI corresponde al operador y la coincidencia del SHA corresponde al Jenkinsfile. La credencial `ghcr-publisher` representa el usuario y un token de GitHub con permiso `write:packages` y acceso al destino. La promoción al clúster pertenece al flujo GitOps previsto en la arquitectura base.
+
+![Tres etapas del Jenkinsfile: clonar el repositorio, construir la imagen Docker y publicarla en GHCR](evidencias/jenkinsfile-etapas.png)
+
+*Fragmentos del Jenkinsfile que muestran la definición declarativa de las tres etapas del pipeline.*
 
 ## 4. Evidencia y rúbrica
 
@@ -92,10 +96,8 @@ GitHub también envió un correo que identificó la rama `catalogo-ropa`, el com
 
 ![Resumen original de Actions con el resultado Success y los dos artefactos de la ejecución 11](evidencias/ci-buzo-correccion.png)
 
-## Fuentes
+## Referencias técnicas
 
-- Universidad de La Sabana. *Guía de actividades, Unidad 2*, Actividad 3, pp. 7–10.
-- Guerra Hernández, J. L. y Cano Balanta, S. *Arquitectura de herramientas DevOps para una tienda en línea con picos de demanda*, Actividad 2, secciones 2–4.
 - [Sintaxis de GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
 - [Sintaxis declarativa de Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/syntax/).
 - [Autenticación y publicación en GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry).
