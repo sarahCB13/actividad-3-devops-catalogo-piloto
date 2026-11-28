@@ -45,9 +45,7 @@ El Jenkinsfile está pensado para un job **Pipeline script from SCM** con Git, u
 | Construir imagen Docker | El Dockerfile multietapa compila con Node.js 24 y copia el compilado a una imagen final que ejecuta como usuario `node`. |
 | Publicar imagen en GHCR | Se ejecuta solo con `PUBLICAR=true`. Usa credenciales de Jenkins, emite el digest y archiva `imagen-publicada.txt`. Utiliza la referencia por digest en la promoción GitOps porque una etiqueta de registro puede reasignarse. |
 
-**Ejecución de verificación opcional.** Con los valores predeterminados, inicia el job y revisa **Console Output**. Los stages de clonado y construcción se ejecutan con un agente Docker disponible y el de publicación queda omitido. Una captura del gráfico de etapas y de la consola documentaría esta ejecución.
-
-**Publicación opcional.** Crea en Jenkins una credencial **Username with password** con ID `ghcr-publisher`, el usuario de GitHub y un personal access token (classic) con permiso `write:packages` y acceso al namespace. Verifica primero el `push` exitoso de `main` en Actions, copia el SHA completo en `SHA_VALIDADO`, indica `ghcr.io/propietario/catalogo-piloto` en `IMAGEN_GHCR` y activa `PUBLICAR`. El operador verifica el estado del CI. El Jenkinsfile verifica la correspondencia del SHA. La etapa finaliza en el registro y deja el digest disponible para una futura promoción.
+**Contrato de publicación.** La etapa requiere `PUBLICAR=true`, la ruta de destino en `IMAGEN_GHCR` y el SHA completo de un `push` exitoso de `main` en `SHA_VALIDADO`. La verificación del estado de CI corresponde al operador y la coincidencia del SHA corresponde al Jenkinsfile. La credencial `ghcr-publisher` representa el usuario y un token de GitHub con permiso `write:packages` y acceso al destino. La promoción al clúster pertenece al flujo GitOps previsto en la arquitectura base.
 
 ## 4. Evidencia y rúbrica
 
@@ -59,13 +57,21 @@ El Jenkinsfile está pensado para un job **Pipeline script from SCM** con Git, u
 | Documentación técnica | Esta guía y el [README](../README.md). |
 | Organización del repositorio | Código en `src/`, pruebas en `test/`, CI en `.github/workflows/` y archivos de CD en la raíz. |
 
-La actividad evalúa la definición de Jenkins. Su ejecución depende de un agente con Docker y, si se opta por publicar, de credenciales con acceso a GHCR.
+### Evidencias de GitHub Actions
 
-### Resultados verificados
+Ambas ejecuciones registraron **6 pruebas aprobadas y 0 fallos o errores** en los informes JUnit de GitHub Actions. Las imágenes son capturas de una vista de evidencia generada con los datos de la API REST y los informes descargados de cada ejecución. Los enlaces abren las ejecuciones originales en GitHub.
 
-La ejecución inicial en `main` terminó con estado **Success** el 28 de noviembre de 2026. La disparó un `push` del commit `077d3964f3fee9168dc421b53e0377629d698b17`. GitHub registró como exitosas la instalación, la compilación, las pruebas y la validación y conservó los artefactos `informe-pruebas` y `catalogo-compilado`. [Ejecución de GitHub Actions](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/46160639212) · [Detalle del job](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/46160639212/job/141026951523).
+#### Ejecución por `push` sobre `main`
 
-En la ejecución local con Node.js 24 pasaron los seis casos de prueba y la validación estática. La entrega de Jenkins consta del Jenkinsfile declarativo y de la definición de sus etapas en la sección 3.
+![Vista de evidencia de la ejecución exitosa por push, con sus ocho pasos y seis pruebas aprobadas](evidencias/ci-push.png)
+
+[Ejecución original por push](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/46160808240).
+
+#### Ejecución por `pull_request`
+
+![Vista de evidencia de la ejecución exitosa por pull request, con sus ocho pasos y seis pruebas aprobadas](evidencias/ci-pull-request.png)
+
+[Ejecución original por pull request](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/46160751997).
 
 ## Fuentes
 
