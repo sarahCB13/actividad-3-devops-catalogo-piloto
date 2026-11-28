@@ -61,6 +61,12 @@ El Jenkinsfile está pensado para un job **Pipeline script from SCM** con Git, u
 
 La actividad evalúa la definición de Jenkins. Su ejecución depende de un agente con Docker y, si se opta por publicar, de credenciales con acceso a GHCR.
 
+### Resultados verificados
+
+La ejecución inicial en `main` terminó con estado **Success** el 28 de noviembre de 2026. La disparó un `push` del commit `077d3964f3fee9168dc421b53e0377629d698b17`. GitHub registró como exitosas la instalación, la compilación, las pruebas y la validación y conservó los artefactos `informe-pruebas` y `catalogo-compilado`. [Ejecución de GitHub Actions](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/46160639212) · [Detalle del job](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/46160639212/job/141026951523).
+
+En la ejecución local con Node.js 24 pasaron los seis casos de prueba y la validación estática. La entrega de Jenkins consta del Jenkinsfile declarativo y de la definición de sus etapas en la sección 3.
+
 ## Fuentes
 
 - Universidad de La Sabana. *Guía de actividades, Unidad 2*, Actividad 3, pp. 7–10.
