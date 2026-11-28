@@ -1,0 +1,45 @@
+name: CI del catálogo
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  catalog-ci:
+    name: Compilar, probar y validar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Preparar Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Compilar la aplicación
+        run: npm run build
+      - name: Ejecutar pruebas unitarias y HTTP
+        run: npm test
+      - name: Validar tipos y sintaxis
+        run: npm run validate
+      - name: Guardar el informe JUnit
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: informe-pruebas
+          path: reports/tests.xml
+          if-no-files-found: warn
+      - name: Guardar aplicación compilada
+        uses: actions/upload-artifact@v7
+        with:
+          name: catalogo-compilado
+          path: dist/
+          if-no-files-found: error

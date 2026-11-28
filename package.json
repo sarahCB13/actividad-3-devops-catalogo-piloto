@@ -1,0 +1,18 @@
+{
+  "name": "catalogo-piloto-devops",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-web.mjs",
+    "validate": "tsc -p tsconfig.json --noEmit && node --check src/web/catalog.js",
+    "test": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reports/tests.xml",
+    "pretest": "node -e \"require('node:fs').mkdirSync('reports',{recursive:true})\"",
+    "start": "node dist/main.js"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}

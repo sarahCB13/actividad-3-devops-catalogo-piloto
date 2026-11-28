@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de tecnología y hogar</title>
+  <style>
+    body { margin: 0; background: #f5f7fa; color: #16283c; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 48rem; margin: 3rem auto; padding: 0 1.25rem; }
+    h1 { line-height: 1.15; }
+    select { font: inherit; margin-left: .5rem; padding: .35rem; }
+    ul { list-style: none; padding: 0; display: grid; gap: .75rem; }
+    li { background: white; padding: 1rem; border: 1px solid #dbe2ea; border-radius: .5rem; }
+    strong { display: block; }
+  </style>
+  <script type="module" src="/catalog.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Catálogo de tecnología y hogar</h1>
+    <label>Categoría
+      <select id="category">
+        <option value="">Todas</option>
+        <option value="tecnologia">Tecnología</option>
+        <option value="hogar">Hogar</option>
+      </select>
+    </label>
+    <p id="status" role="status"></p>
+    <ul id="products" aria-label="Productos"></ul>
+  </main>
+</body>
+</html>
