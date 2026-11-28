@@ -4,7 +4,7 @@ Laboratorio técnico de Fundamentos DevOps · Universidad de La Sabana
 
 Jean Luis Guerra Hernández y Sarah Cano Balanta
 
-El piloto representa el servicio de catálogo de una tienda de tecnología y hogar. Muestra cuatro productos en pesos colombianos y permite filtrarlos por Tecnología, Hogar o Ropa. La interfaz, la API y el endpoint de salud funcionan en un único servicio HTTP y con datos de ejemplo.
+El piloto representa el servicio de catálogo de una tienda de tecnología y hogar. Muestra cinco productos en pesos colombianos y permite filtrarlos por Tecnología, Hogar o Ropa. La interfaz, la API y el endpoint de salud funcionan en un único servicio HTTP y con datos de ejemplo.
 
 ## 1. Ejecutar el piloto
 

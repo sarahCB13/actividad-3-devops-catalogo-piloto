@@ -35,8 +35,8 @@ test('la página y su JavaScript salen del paquete compilado', async () => {
 test('la API devuelve el catálogo y filtra por categoría', async () => {
   const catalog = await fetch(baseUrl + '/api/products');
   assert.equal(catalog.status, 200);
-  assert.equal((await catalog.json()).length, 4);
-  for (const [category, expectedIds] of [['hogar', ['hog-01']], ['ropa', ['rop-01']]]) {
+  assert.equal((await catalog.json()).length, 5);
+  for (const [category, expectedIds] of [['hogar', ['hog-01']], ['ropa', ['rop-01', 'rop-02']]]) {
     const filtered = await fetch(baseUrl + '/api/products?category=' + category);
     assert.equal(filtered.status, 200);
     assert.deepEqual((await filtered.json()).map(product => product.id), expectedIds);
