@@ -59,17 +59,17 @@ El Jenkinsfile está pensado para un job **Pipeline script from SCM** con Git, u
 
 ### Evidencias de GitHub Actions
 
-Ambas ejecuciones registraron **6 pruebas aprobadas y 0 fallos o errores** en los informes JUnit de GitHub Actions. Las imágenes son capturas de una vista de evidencia generada con los datos de la API REST y los informes descargados de cada ejecución. Los enlaces abren las ejecuciones originales en GitHub.
+Ambas ejecuciones registraron **6 pruebas aprobadas y 0 fallos o errores** en los informes JUnit de GitHub Actions. Las capturas muestran la interfaz original de GitHub Actions en Opera GX, con el evento, el estado **Success**, el job y los artefactos. Los enlaces abren cada ejecución en GitHub.
 
 #### Ejecución por `push` sobre `main`
 
-![Vista de evidencia de la ejecución exitosa por push, con sus ocho pasos y seis pruebas aprobadas](evidencias/ci-push.png)
+![Captura de GitHub Actions con la ejecución exitosa por push, el job y sus dos artefactos](evidencias/ci-push.png)
 
 [Ejecución original por push](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/46160808240).
 
 #### Ejecución por `pull_request`
 
-![Vista de evidencia de la ejecución exitosa por pull request, con sus ocho pasos y seis pruebas aprobadas](evidencias/ci-pull-request.png)
+![Captura de GitHub Actions con la ejecución exitosa por pull request, el job y sus dos artefactos](evidencias/ci-pull-request.png)
 
 [Ejecución original por pull request](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/46160751997).
 
