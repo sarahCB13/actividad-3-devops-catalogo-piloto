@@ -73,6 +73,25 @@ Ambas ejecuciones registraron **6 pruebas aprobadas y 0 fallos o errores** en lo
 
 [Ejecución original por pull request](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/46160751997).
 
+### Demostración de fallo y corrección
+
+Se hicieron dos `push` en la rama [`catalogo-ropa`](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/tree/catalogo-ropa) para observar cómo responde el mismo CI ante un precio inválido y su corrección.
+
+| Commit | Cambio | Resultado |
+| --- | --- | --- |
+| `e6901ef` · Agrega buzo al catálogo | Agrega `rop-02` con precio de 0 COP. Compila y falla la prueba que exige un precio entero positivo. | **5 pruebas aprobadas y 1 fallida.** Actions conserva el informe JUnit y omite la validación estática y la carga del compilado. [Registro del job fallido](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/46164491759/job/141038900405). |
+| `c02227c` · Corrige precio del buzo | Cambia el precio a 89.900 COP. | **6 pruebas aprobadas y 0 fallos.** Actions completa la validación y conserva el informe JUnit y el compilado. [Ejecución corregida](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/46164570323). |
+
+#### Resultado del primer push
+
+![Resumen original de Actions con el resultado Failure y el informe de pruebas de la ejecución 10](evidencias/ci-buzo-fallo.png)
+
+GitHub también envió un correo que identificó la rama `catalogo-ropa`, el commit `e6901ef` y el job fallido. El correo remitió a la ejecución, donde se consultó el diagnóstico de la prueba. La captura del correo acompaña el PDF de entrega.
+
+#### Resultado del segundo push
+
+![Resumen original de Actions con el resultado Success y los dos artefactos de la ejecución 11](evidencias/ci-buzo-correccion.png)
+
 ## Fuentes
 
 - Universidad de La Sabana. *Guía de actividades, Unidad 2*, Actividad 3, pp. 7–10.
