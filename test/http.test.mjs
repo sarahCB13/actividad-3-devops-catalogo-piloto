@@ -46,6 +46,7 @@ test('la API devuelve el catálogo y filtra por categoría', async () => {
 test('la ruta de salud responde y las solicitudes inválidas tienen el estado esperado', async () => {
   const health = await fetch(baseUrl + '/health');
   assert.equal(health.status, 200);
+  assert.match(health.headers.get('content-type'), /^application\/json/);
   assert.deepEqual(await health.json(), { status: 'ok' });
 
   for (const [path, method, expected] of [
