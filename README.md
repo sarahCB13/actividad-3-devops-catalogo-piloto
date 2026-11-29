@@ -1,5 +1,7 @@
 # Actividad 3 · CI/CD del catálogo piloto
 
+[![CI del catálogo](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/workflows/ci.yml)
+
 Laboratorio técnico de Fundamentos DevOps · Universidad de La Sabana
 
 Jean Luis Guerra Hernández y Sarah Cano Balanta
