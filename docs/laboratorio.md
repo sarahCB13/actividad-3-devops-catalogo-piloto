@@ -51,12 +51,34 @@ El [Jenkinsfile](../Jenkinsfile) contiene la definición declarativa del pipelin
 
 *Fragmentos del Jenkinsfile que muestran la definición declarativa de las tres etapas del pipeline.*
 
+### Ejecución en Jenkins
+
+El pipeline se ejecutó en un Jenkins 2.580.3 local, levantado en un contenedor Docker. El nodo de Jenkins tiene la etiqueta `docker` y usa el daemon de Docker del equipo. El job `catalogo-piloto-cd` es de tipo **Pipeline script from SCM**, toma el Jenkinsfile de la rama `*/main` del repositorio público y se ejecutó con `PUBLICAR=false`.
+
+La ejecución **#2** clonó el commit `6becff0`, construyó la imagen `catalogo-piloto:sha-6becff0…` con el Dockerfile multietapa y comprobó que la imagen trae Node.js v24.22.3. La etapa de publicación se omitió por la condición `when`, como define el Jenkinsfile. El resultado fue **SUCCESS**.
+
+![Stage View de Jenkins con las tres etapas del pipeline y dos ejecuciones exitosas](evidencias/jenkins-etapas.png)
+
+*Stage View del job: las ejecuciones #1 y #2 completan Clonar repositorio y Construir imagen Docker; Publicar imagen en GHCR queda omitida.*
+
+![Inicio de la consola de Jenkins con el checkout del commit 6becff0 desde GitHub](evidencias/jenkins-consola-inicio.png)
+
+*Inicio de la consola: Jenkins obtiene el Jenkinsfile desde GitHub y hace checkout de `6becff0` en `refs/remotes/origin/main`.*
+
+![Final de la consola de Jenkins con la imagen construida, la etapa de publicación omitida y Finished: SUCCESS](evidencias/jenkins-consola-final.png)
+
+*Final de la consola: la imagen queda etiquetada con el SHA, `node --version` responde v24.22.3, la publicación se omite y el build termina en SUCCESS.*
+
+![Formulario Build with Parameters con PUBLICAR, SHA_VALIDADO e IMAGEN_GHCR](evidencias/jenkins-parametros.png)
+
+*Parámetros del pipeline. Para publicar se marca `PUBLICAR` y se indican el SHA validado en Actions y la ruta de GHCR.*
+
 ## 4. Evidencia y rúbrica
 
 | Criterio | Evidencia |
 | --- | --- |
 | Automatización de la integración continua | [Workflow de CI](../.github/workflows/ci.yml), [pruebas unitarias](../test/catalog.test.mjs) y [pruebas HTTP](../test/http.test.mjs). |
-| Definición de los stages de CD | [Jenkinsfile](../Jenkinsfile), [Dockerfile](../Dockerfile) y justificación de etapas en la sección 3. |
+| Definición de los stages de CD | [Jenkinsfile](../Jenkinsfile), [Dockerfile](../Dockerfile), justificación de etapas y ejecución exitosa en Jenkins en la sección 3. |
 | Herramientas relevantes | GitHub Actions se integra con las revisiones de código, npm mantiene la instalación reproducible, Jenkins define las etapas y Docker con GHCR proporciona un artefacto portable. |
 | Documentación técnica | Esta guía y el [README](../README.md). |
 | Organización del repositorio | Código en `src/`, pruebas en `test/`, CI en `.github/workflows/` y archivos de CD en la raíz. |
