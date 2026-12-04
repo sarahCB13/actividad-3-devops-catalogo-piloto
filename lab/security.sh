@@ -42,7 +42,7 @@ export SONAR_TOKEN="$token"
 docker run --rm --network host --user "$(id -u):$(id -g)" \
     -e SONAR_USER_HOME=/tmp/.sonar -e SONAR_HOST_URL="$sonar" -e SONAR_TOKEN -v "$PWD:/usr/src" \
     sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0 \
-    -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300 2>&1 | tee "$evidence/sonar-scanner.log" \
+    -Dsonar.working.directory=/tmp/sonar-unidad3-work -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300 2>&1 | tee "$evidence/sonar-scanner.log" \
     || scanner_status=$?
 
 api() {
