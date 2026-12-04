@@ -13,6 +13,8 @@ versions = audit["metadata"]["vulnerabilities"]
 result = [
     "# Resultado del análisis de seguridad",
     "",
+    "**Jean Luis Guerra Hernández y Sarah Cano Balanta**",
+    "",
     f"Commit: {os.environ.get('GITHUB_SHA', 'ejecución local')}",
     "",
     "| Comprobación | Resultado |",

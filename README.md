@@ -1,6 +1,6 @@
 # Actividad 1 · Unidad 3 de Fundamentos DevOps
 
-Sarah Cano Balanta · Universidad de La Sabana
+Jean Luis Guerra Hernández y Sarah Cano Balanta · Universidad de La Sabana
 
 El laboratorio continúa el catálogo de tecnología, hogar y ropa de la Unidad 2. GitHub Actions compila y prueba la aplicación y ejecuta un análisis de SonarQube con auditoría npm. Jenkins construye una imagen del commit aprobado, la carga en un clúster local de Kubernetes y verifica el servicio. Prometheus y Grafana muestran las métricas del despliegue.
 

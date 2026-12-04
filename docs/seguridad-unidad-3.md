@@ -1,5 +1,7 @@
 # Informe de seguridad · Unidad 3
 
+**Jean Luis Guerra Hernández y Sarah Cano Balanta**
+
 El job [Seguridad con SonarQube](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/47250901078/job/144766042341) ejecutó SonarQube Community Build sobre TypeScript y JavaScript y consultó el registro npm con `npm audit`. Ambos resultados corresponden al commit `f07850b26acdbb5d8bfb04c31eddc2c09171de41`.
 
 | Comprobación | Resultado |

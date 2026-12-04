@@ -1,6 +1,6 @@
 # Unidad 3 · Actividad 1 · Laboratorio técnico
 
-**Sarah Cano Balanta**
+**Jean Luis Guerra Hernández y Sarah Cano Balanta**
 
 Fundamentos DevOps · Universidad de La Sabana
 
