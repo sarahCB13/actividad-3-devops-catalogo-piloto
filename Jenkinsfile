@@ -56,8 +56,19 @@ pipeline {
                 sh '''
                     kubectl -n "$KUBE_NAMESPACE" exec deployment/catalogo -- node --input-type=module -e '
                         const base = "http://catalogo:3000";
-                        const health = await fetch(base + "/health");
-                        const catalog = await fetch(base + "/api/products?category=ropa");
+                        const { setTimeout: pause } = await import("node:timers/promises");
+                        async function request(path) {
+                            for (let attempt = 1; ; attempt++) {
+                                try {
+                                    return await fetch(base + path, { signal: AbortSignal.timeout(2000) });
+                                } catch (error) {
+                                    if (attempt === 10) throw error;
+                                    await pause(1500);
+                                }
+                            }
+                        }
+                        const health = await request("/health");
+                        const catalog = await request("/api/products?category=ropa");
                         if (!health.ok || (await health.json()).status !== "ok" || !catalog.ok) process.exit(1);
                         const products = await catalog.json();
                         if (!products.length || products.some(product => product.category !== "ropa")) process.exit(1);
