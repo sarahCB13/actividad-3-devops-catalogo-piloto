@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: laboratorio
+    type: file
+    folder: Unidad 3
+    options:
+      path: /var/lib/grafana/dashboards

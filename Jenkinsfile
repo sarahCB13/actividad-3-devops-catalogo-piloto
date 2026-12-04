@@ -5,68 +5,65 @@ pipeline {
         skipDefaultCheckout()
         disableConcurrentBuilds()
         timeout(time: 20, unit: 'MINUTES')
+        timestamps()
     }
 
     parameters {
-        booleanParam(name: 'PUBLICAR', defaultValue: false,
-            description: 'Publicar la imagen en GHCR. Requiere credenciales y el SHA con CI exitosa.')
         string(name: 'SHA_VALIDADO', defaultValue: '', trim: true,
-            description: 'SHA completo que el operador verificó en GitHub Actions.')
-        string(name: 'IMAGEN_GHCR', defaultValue: '', trim: true,
-            description: 'Ruta en minúsculas, por ejemplo ghcr.io/mi-cuenta/catalogo-piloto.')
+            description: 'SHA completo aprobado por los jobs de CI y seguridad de GitHub Actions.')
+    }
+
+    environment {
+        KIND_CLUSTER = 'unidad3'
+        KUBE_NAMESPACE = 'unidad3'
     }
 
     stages {
-        stage('Clonar repositorio') {
+        stage('Clonar y verificar revisión') {
             steps {
                 deleteDir()
                 checkout scm
                 script {
                     env.GIT_REVISION = sh(script: 'git rev-parse HEAD', returnStdout: true).trim()
-                    if (params.PUBLICAR && params.SHA_VALIDADO != env.GIT_REVISION) {
-                        error('El commit obtenido no coincide con SHA_VALIDADO. Verifica la CI y el checkout.')
+                    if (params.SHA_VALIDADO != env.GIT_REVISION) {
+                        error('El checkout no coincide con el SHA aprobado por CI y seguridad.')
                     }
-                    if (params.PUBLICAR && !(params.IMAGEN_GHCR ==~ /ghcr[.]io\/[a-z0-9]+(?:[._-][a-z0-9]+)*\/[a-z0-9]+(?:[._-][a-z0-9]+)*/)) {
-                        error('IMAGEN_GHCR debe tener el formato ghcr.io/propietario/imagen en minúsculas.')
-                    }
-                    env.IMAGE_REPOSITORY = params.PUBLICAR ? params.IMAGEN_GHCR : 'catalogo-piloto'
-                    env.IMAGE_REF = "${env.IMAGE_REPOSITORY}:sha-${env.GIT_REVISION}"
-                    echo "Commit: ${env.GIT_REVISION}"
+                    env.IMAGE_REF = 'catalogo-local:sha-' + env.GIT_REVISION
                 }
             }
         }
 
         stage('Construir imagen Docker') {
             steps {
+                sh 'docker build --label "org.opencontainers.image.revision=$GIT_REVISION" --tag "$IMAGE_REF" .'
+            }
+        }
+
+        stage('Desplegar en Kubernetes') {
+            steps {
                 sh '''
-                    docker build --tag "$IMAGE_REF" --label "org.opencontainers.image.revision=$GIT_REVISION" .
-                    docker run --rm --entrypoint node "$IMAGE_REF" --version
+                    kind load docker-image "$IMAGE_REF" --name "$KIND_CLUSTER"
+                    kubectl create namespace "$KUBE_NAMESPACE" --dry-run=client -o yaml | kubectl apply -f -
+                    kubectl kustomize deploy/catalog | sed "s|catalogo-local:bootstrap|$IMAGE_REF|g" | kubectl apply -f -
+                    kubectl -n "$KUBE_NAMESPACE" rollout status deployment/catalogo --timeout=180s
+                    kubectl -n "$KUBE_NAMESPACE" get pods -l app=catalogo -o wide
                 '''
             }
         }
 
-        stage('Publicar imagen en GHCR') {
-            when {
-                expression { params.PUBLICAR }
-            }
+        stage('Verificar servicio') {
             steps {
-                withCredentials([usernamePassword(credentialsId: 'ghcr-publisher',
-                    usernameVariable: 'GHCR_USER', passwordVariable: 'GHCR_TOKEN')]) {
-                    sh '''
-                        set +x
-                        export DOCKER_CONFIG="$(mktemp -d)"
-                        trap 'rm -rf -- "$DOCKER_CONFIG"' EXIT
-
-                        printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GHCR_USER" --password-stdin
-                        docker push "$IMAGE_REF"
-                        digests="$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$IMAGE_REF")"
-                        digest_ref="$(printf '%s\\n' "$digests" | awk -v prefix="$IMAGE_REPOSITORY@sha256:" 'index($0, prefix) == 1 {print; exit}')"
-                        test -n "$digest_ref"
-                        printf '%s\\n' "$digest_ref" > imagen-publicada.txt
-                        printf 'Imagen publicada: %s\\n' "$digest_ref"
-                    '''
-                }
-                archiveArtifacts artifacts: 'imagen-publicada.txt', fingerprint: true
+                sh '''
+                    kubectl -n "$KUBE_NAMESPACE" exec deployment/catalogo -- node --input-type=module -e '
+                        const base = "http://catalogo:3000";
+                        const health = await fetch(base + "/health");
+                        const catalog = await fetch(base + "/api/products?category=ropa");
+                        if (!health.ok || (await health.json()).status !== "ok" || !catalog.ok) process.exit(1);
+                        const products = await catalog.json();
+                        if (!products.length || products.some(product => product.category !== "ropa")) process.exit(1);
+                        console.log("Verificación OK: /health y /api/products?category=ropa");
+                    '
+                '''
             }
         }
     }

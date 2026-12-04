@@ -1,8 +1,9 @@
-name: CI del catálogo
+name: CI y CD del catálogo
 
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -10,36 +11,98 @@ permissions:
 jobs:
   catalog-ci:
     name: Compilar, probar y validar
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Descargar el código
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Preparar Node.js
-        uses: actions/setup-node@v6
+      - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
           cache: npm
       - name: Instalar dependencias
         run: npm ci
-      - name: Compilar la aplicación
+      - name: Compilar
         run: npm run build
-      - name: Ejecutar pruebas unitarias y HTTP
+      - name: Ejecutar pruebas
         run: npm test
       - name: Validar tipos y sintaxis
         run: npm run validate
-      - name: Guardar el informe JUnit
+      - name: Guardar resultados CI
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: informe-pruebas
+          name: evidencia-ci
           path: reports/tests.xml
           if-no-files-found: warn
-      - name: Guardar aplicación compilada
+
+  security:
+    name: Seguridad con SonarQube
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Analizar código y dependencias
+        run: |
+          sudo sysctl -w vm.max_map_count=524288
+          bash lab/security.sh
+      - name: Guardar informe y resultados
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: catalogo-compilado
-          path: dist/
-          if-no-files-found: error
+          name: informe-seguridad
+          path: reports/seguridad/
+          if-no-files-found: warn
+
+  deployment:
+    name: Jenkins, Kubernetes y Grafana
+    needs: [catalog-ci, security]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/unidad-3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Preparar kind, kubectl y capturas
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/unidad3-bin"
+          cd "$RUNNER_TEMP/unidad3-bin"
+          kind_release=https://github.com/kubernetes-sigs/kind/releases/download/v0.31.0
+          curl -fsSLO "$kind_release/kind-linux-amd64"
+          curl -fsSLO "$kind_release/kind-linux-amd64.sha256sum"
+          sha256sum -c kind-linux-amd64.sha256sum
+          mv kind-linux-amd64 kind
+          k8s_release=https://dl.k8s.io/release/v1.35.0/bin/linux/amd64
+          curl -fsSLO "$k8s_release/kubectl"
+          curl -fsSLO "$k8s_release/kubectl.sha256"
+          echo "$(cat kubectl.sha256)  kubectl" | sha256sum -c -
+          chmod +x kind kubectl
+          echo "$RUNNER_TEMP/unidad3-bin" >> "$GITHUB_PATH"
+          python -m pip install playwright==1.58.0
+      - name: Ejecutar Jenkins y verificar el dashboard
+        env:
+          LAB_REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+          LAB_REPO_REF: ${{ github.sha }}
+          LAB_SHA: ${{ github.sha }}
+        run: bash lab/cd.sh
+      - name: Guardar capturas y evidencias
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidencia-jenkins-grafana
+          path: reports/despliegue/
+          if-no-files-found: warn

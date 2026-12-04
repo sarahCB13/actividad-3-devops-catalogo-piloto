@@ -1,6 +1,7 @@
 import { createServer, type ServerResponse } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { listProducts } from './catalog.js';
+import { createHttpMetrics } from './metrics.js';
 
 const webFiles = new Map([
   ['/', { file: 'index.html', type: 'text/html; charset=utf-8' }],
@@ -13,7 +14,14 @@ function sendJson(response: ServerResponse, status: number, data: unknown) {
 }
 
 export function createCatalogServer() {
+  const metrics = createHttpMetrics();
+
   return createServer(async (request, response) => {
+    const path = request.url?.split('?')[0];
+    if (path !== '/metrics' && path !== '/health') {
+      response.once('finish', metrics.recordRequest);
+    }
+
     if (request.method !== 'GET') {
       response.setHeader('Allow', 'GET');
       return sendJson(response, 405, { error: 'Método no permitido' });
@@ -21,6 +29,11 @@ export function createCatalogServer() {
 
     try {
       const url = new URL(request.url ?? '/', 'http://localhost');
+      if (url.pathname === '/metrics') {
+        response.writeHead(200, { 'Content-Type': 'text/plain; version=0.0.4; charset=utf-8' });
+        response.end(metrics.render());
+        return;
+      }
       if (url.pathname === '/health') {
         return sendJson(response, 200, { status: 'ok' });
       }

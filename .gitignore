@@ -4,3 +4,8 @@ reports/
 .env
 *.log
 /*.pdf
+
+.scannerwork/
+__pycache__/
+.env.*
+.lab/

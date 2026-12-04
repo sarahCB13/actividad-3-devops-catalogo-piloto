@@ -60,3 +60,18 @@ test('la ruta de salud responde y las solicitudes inválidas tienen el estado es
     if (expected === 405) assert.equal(response.headers.get('allow'), 'GET');
   }
 });
+
+test('Prometheus cuenta solicitudes del catálogo y excluye las sondas', async () => {
+  async function readCount() {
+    const response = await fetch(baseUrl + '/metrics');
+    assert.equal(response.status, 200);
+    const payload = await response.text();
+    return Number(payload.match(/^catalogo_http_requests_total (\d+)$/m)?.[1]);
+  }
+
+  const previous = await readCount();
+  await fetch(baseUrl + '/health');
+  const query = await fetch(baseUrl + '/api/products');
+  assert.equal(query.status, 200);
+  assert.equal(await readCount(), previous + 1);
+});
