@@ -1,0 +1,50 @@
+{
+  "CPU por pod": [
+    {
+      "metric": {
+        "pod": "catalogo-797669b67f-zfpfj"
+      },
+      "value": [
+        1796351159.035,
+        "0.0002773666666666656"
+      ]
+    }
+  ],
+  "Memoria por pod": [
+    {
+      "metric": {
+        "pod": "catalogo-797669b67f-zfpfj"
+      },
+      "value": [
+        1796351159.037,
+        "16367616"
+      ]
+    }
+  ],
+  "Estado de los pods": [
+    {
+      "metric": {
+        "__name__": "kube_pod_status_phase",
+        "instance": "kube-state-metrics.unidad3.svc:8080",
+        "job": "kube-state-metrics",
+        "namespace": "unidad3",
+        "phase": "Running",
+        "pod": "catalogo-797669b67f-zfpfj",
+        "uid": "dd688a2b-81c9-42cd-beef-12d1cb3fafb9"
+      },
+      "value": [
+        1796351159.039,
+        "1"
+      ]
+    }
+  ],
+  "Solicitudes HTTP": [
+    {
+      "metric": {},
+      "value": [
+        1796351159.041,
+        "96"
+      ]
+    }
+  ]
+}

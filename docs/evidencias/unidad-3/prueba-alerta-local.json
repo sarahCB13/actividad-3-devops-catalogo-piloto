@@ -1,0 +1,14 @@
+[
+  {
+    "timestamp": "2026-12-04T02:23:33.9027313Z",
+    "state": "Normal"
+  },
+  {
+    "timestamp": "2026-12-04T02:25:21.9867191Z",
+    "state": "Alerting"
+  },
+  {
+    "timestamp": "2026-12-04T02:25:50.7267666Z",
+    "state": "Normal"
+  }
+]

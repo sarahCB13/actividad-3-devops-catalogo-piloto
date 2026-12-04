@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="el catálogo tiene cuatro productos con IDs únicos y precios enteros positivos en COP" time="0.001132" classname="test" file="/home/runner/work/actividad-3-devops-catalogo-piloto/actividad-3-devops-catalogo-piloto/test/catalog.test.mjs"/>
+	<testcase name="cada categoría devuelve únicamente los productos correspondientes" time="0.000840" classname="test" file="/home/runner/work/actividad-3-devops-catalogo-piloto/actividad-3-devops-catalogo-piloto/test/catalog.test.mjs"/>
+	<testcase name="rechaza categorías desconocidas" time="0.000631" classname="test" file="/home/runner/work/actividad-3-devops-catalogo-piloto/actividad-3-devops-catalogo-piloto/test/catalog.test.mjs"/>
+	<testcase name="la página y su JavaScript salen del paquete compilado" time="0.034330" classname="test" file="/home/runner/work/actividad-3-devops-catalogo-piloto/actividad-3-devops-catalogo-piloto/test/http.test.mjs"/>
+	<testcase name="la API devuelve el catálogo y filtra por categoría" time="0.010075" classname="test" file="/home/runner/work/actividad-3-devops-catalogo-piloto/actividad-3-devops-catalogo-piloto/test/http.test.mjs"/>
+	<testcase name="la ruta de salud responde y las solicitudes inválidas tienen el estado esperado" time="0.013973" classname="test" file="/home/runner/work/actividad-3-devops-catalogo-piloto/actividad-3-devops-catalogo-piloto/test/http.test.mjs"/>
+	<testcase name="Prometheus cuenta solicitudes del catálogo y excluye las sondas" time="0.010446" classname="test" file="/home/runner/work/actividad-3-devops-catalogo-piloto/actividad-3-devops-catalogo-piloto/test/http.test.mjs"/>
+	<!-- tests 7 -->
+	<!-- suites 0 -->
+	<!-- pass 7 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 254.343349 -->
+</testsuites>
