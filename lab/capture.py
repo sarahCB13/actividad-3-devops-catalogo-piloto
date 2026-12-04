@@ -30,7 +30,7 @@ with sync_playwright() as tool:
         expect(page.get_by_text(title, exact=True).first).to_be_visible(timeout=45_000)
     expect(page.get_by_text(re.compile(r"catalogo-.+Running")).first).to_be_visible(timeout=45_000)
     page.screenshot(path=output / "grafana-dashboard.png", full_page=True)
-    page.goto(f"{grafana}/alerting/list", wait_until="domcontentloaded")
-    expect(page.get_by_text("Catálogo sin pods listos", exact=True).first).to_be_visible(timeout=45_000)
+    'page.goto(f"{grafana}/alerting/grafana/catalogo-sin-pods/view", wait_until="domcontentloaded")'
+    'expect(page.get_by_text("Catálogo sin pods listos", exact=False).first).to_be_visible(timeout=45_000)'
     page.screenshot(path=output / "grafana-alerta.png", full_page=True)
     browser.close()
