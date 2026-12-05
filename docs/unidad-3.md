@@ -10,15 +10,15 @@ El laboratorio usa el catálogo piloto de tecnología, hogar y ropa de la Unidad
 
 1. GitHub Actions se activa con cambios en GitHub. Instala las dependencias del archivo de bloqueo, compila el catálogo, ejecuta pruebas unitarias y HTTP y valida tipos y sintaxis. El job conserva los resultados en formato JUnit.
 2. Un job independiente analiza el código con SonarQube Community Build y audita las dependencias con npm. Se guardan los hallazgos y la puerta de calidad. Una falla de CI o de seguridad impide iniciar el despliegue.
-3. Los cambios aprobados en `unidad-3` pasan a Jenkins. Se verifica el SHA exacto, se construye la imagen Docker con ese identificador y se carga en el clúster kind. Jenkins aplica los manifiestos de Kubernetes y confirma el rollout, el endpoint `/health` y el filtro de ropa a través del servicio interno.
+3. Los cambios aprobados en `unidad-3` pasan a Jenkins. Se verifica el SHA exacto, se construye la imagen Docker con ese identificador y se carga en el clúster kind. Jenkins aplica los manifiestos de Kubernetes, confirma el rollout, espera hasta 30 segundos a que un EndpointSlice del Service tenga al menos un endpoint listo y comprueba el endpoint `/health` y el filtro de ropa a través del servicio interno.
 4. Prometheus recolecta métricas del catálogo y de Kubernetes. Grafana carga el origen de datos, el dashboard y la regla de disponibilidad a partir de los archivos versionados.
 
 | Herramienta | Uso y justificación |
 | --- | --- |
 | [GitHub Actions](../.github/workflows/ci.yml) | Registra las verificaciones junto al commit y automatiza su ejecución al recibir un cambio. |
-| [Jenkins](../Jenkinsfile) y [Docker](../Dockerfile) | Controlan el empaquetado y el despliegue. La etiqueta con el SHA permite identificar y reconstruir la revisión desplegada. |
+| [Jenkins](../Jenkinsfile) y [Docker](../Dockerfile) | Jenkins se ejecuta en un contenedor dentro del runner de GitHub Actions, lo que permite reproducir el entorno. Docker identifica la imagen desplegada por su SHA. |
 | [Kubernetes con kind](../deploy/catalog) | Crea un clúster reproducible. El Deployment declara recursos y sondas, y el Service mantiene el acceso dentro del clúster. |
-| [SonarQube](../sonar-project.properties) y npm audit | Cubren el análisis estático del código y los avisos de las dependencias mediante comprobaciones que el pipeline puede repetir. |
+| [SonarQube](../sonar-project.properties) y npm audit | Cubren el análisis estático y los avisos de dependencias. Se usa npm audit en lugar de Snyk porque el proyecto solo usa dependencias npm y la auditoría no requiere un token externo. |
 | [Prometheus y Grafana](../deploy/monitoring) | Separan la recolección de métricas y su visualización. El dashboard y la regla se recrean con los manifiestos. |
 
 ## Evidencia de CI y CD
@@ -27,15 +27,19 @@ La [ejecución de GitHub Actions](https://github.com/sarahCB13/actividad-3-devop
 
 ![GitHub Actions muestra la compilación, las pruebas y la validación completadas](evidencias/unidad-3/github-actions-ci.png)
 
-El [job Jenkins, Kubernetes y Grafana](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/47250901078/job/144767001422) ejecutó Jenkins en el runner y verificó el despliegue. La compilación construyó la imagen del SHA aprobado y Kubernetes dejó una réplica disponible. Las capturas y registros se conservan en `evidencia-jenkins-grafana` y las capturas de la entrega también están versionadas.
+La [ejecución exitosa 47254793029](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/47254793029), del commit `8d35f8c`, verificó el despliegue en el [job Jenkins, Kubernetes y Grafana](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/47254793029/job/144779964623). La compilación construyó la imagen del SHA aprobado y Kubernetes dejó una réplica disponible. Las capturas y registros se conservan en `evidencia-jenkins-grafana` y las capturas de la entrega también están versionadas.
 
 ![Jenkins muestra las cuatro etapas del despliegue](evidencias/unidad-3/jenkins-etapas.png)
 
-La [consola de Jenkins](evidencias/unidad-3/jenkins-consola.txt) registra el rollout, la verificación del servicio y el resultado `SUCCESS`.
+La [consola de Jenkins](evidencias/unidad-3/jenkins-consola.txt) registra el SHA, el rollout, la verificación del servicio y el resultado `SUCCESS`.
+
+La [ejecución de `f8db0c8`](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/47251915899) falló de forma intermitente en **Verificar servicio**. Se corrigió en [`e718217`](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/commit/e7182172ecbdb8b6805a25a25479ecfc1c7bef7b) con reintentos acotados. La [propuesta de postmortem de la Actividad 2](propuesta-postmortem.md) documenta la hipótesis y la verificación posterior.
 
 ## Evidencia de seguridad
 
 La puerta de calidad pasó. SonarQube reportó dos incidencias de calidad y accesibilidad y cero puntos sensibles de seguridad. npm audit reportó cero vulnerabilidades en las dependencias evaluadas. El [informe de seguridad](seguridad-unidad-3.md) describe cada hallazgo, su recomendación y la ubicación de los archivos originales.
+
+**TODO — captura de SonarQube.** Guardar `evidencias/unidad-3/sonarqube-puerta-calidad.png` con la puerta aprobada y las dos incidencias, y enlazarla aquí. El workflow archiva resultados JSON y Markdown, y actualmente no captura esta pantalla.
 
 ## Monitoreo
 
@@ -46,13 +50,15 @@ La puerta de calidad pasó. SonarQube reportó dos incidencias de calidad y acce
 | Estado de los pods | kube-state-metrics. Muestra el nombre y la fase activa del pod. |
 | Solicitudes HTTP | Contador instrumentado en el catálogo. Muestra el incremento estimado en el intervalo, sin incluir las comprobaciones de salud ni la recolección de métricas. |
 
-La verificación generó 100 solicitudes al catálogo y comprobó que Prometheus devolviera datos para los cuatro paneles y registrara tráfico. La cifra del dashboard se calcula a partir de las muestras recolectadas durante el intervalo. El [resultado de las consultas de Prometheus](evidencias/unidad-3/metricas.json) conserva los valores de la comprobación.
+La verificación generó 100 solicitudes al catálogo y comprobó que Prometheus devolviera datos para los cuatro paneles y registrara tráfico. La captura del run `47250901078` muestra 124 porque [`increase()` de Prometheus](https://prometheus.io/docs/prometheus/latest/querying/functions/#increase) extrapola el incremento entre muestras a toda la ventana de cinco minutos. Los 100 son las solicitudes generadas por el script y los 124 son una estimación del panel. El [resultado de las consultas de Prometheus](evidencias/unidad-3/metricas.json) conserva los valores de la comprobación.
 
 ![Dashboard de Grafana con CPU, memoria, estado del pod y solicitudes HTTP](evidencias/unidad-3/grafana-dashboard.png)
 
 La regla **Catálogo sin pods listos** evalúa la disponibilidad cada 30 segundos y cambia a alerta si durante un minuto no hay pods listos. Se aprovisiona desde Kubernetes y su estado se consulta en Grafana. Los servicios se publican como `ClusterIP` y los túneles de verificación escuchan exclusivamente en `127.0.0.1`.
 
 La regla se comprobó en Docker Desktop. Se redujo el catálogo local a cero réplicas, se verificó el estado **Alerting** y, al restaurar una réplica, se confirmó el regreso a **Normal**. El [registro de la prueba](evidencias/unidad-3/prueba-alerta-local.json) conserva los estados y las horas en UTC.
+
+**TODO — captura de Grafana Alerting.** Guardar `evidencias/unidad-3/grafana-alerting.png` con la transición **Alerting → Normal** y enlazarla aquí. `lab/capture.py` captura el dashboard y exporta la definición de la regla, sin capturar su historial.
 
 ## Reproducción local
 

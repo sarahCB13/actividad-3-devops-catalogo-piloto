@@ -53,6 +53,21 @@ pipeline {
 
         stage('Verificar servicio') {
             steps {
+                timeout(time: 30, unit: 'SECONDS') {
+                    sh '''
+                        echo "Esperando un endpoint listo del Service catalogo (máximo 30 s)."
+                        while :; do
+                            ready=$(kubectl -n "$KUBE_NAMESPACE" --request-timeout=3s get endpointslices \
+                                -l kubernetes.io/service-name=catalogo \
+                                -o jsonpath='{.items[*].endpoints[?(@.conditions.ready==true)].addresses[0]}') || exit 1
+                            if [ -n "$ready" ]; then
+                                echo "EndpointSlice con al menos un endpoint listo."
+                                break
+                            fi
+                            sleep 1
+                        done
+                    '''
+                }
                 sh '''
                     kubectl -n "$KUBE_NAMESPACE" exec deployment/catalogo -- node --input-type=module -e '
                         const base = "http://catalogo:3000";
@@ -60,8 +75,12 @@ pipeline {
                         async function request(path) {
                             for (let attempt = 1; ; attempt++) {
                                 try {
-                                    return await fetch(base + path, { signal: AbortSignal.timeout(2000) });
+                                    const response = await fetch(base + path, { signal: AbortSignal.timeout(2000) });
+                                    console.log(path + " intento " + attempt + "/10: HTTP " + response.status);
+                                    return response;
                                 } catch (error) {
+                                    const reason = error.cause?.code ?? error.name;
+                                    console.error(path + " intento " + attempt + "/10: " + reason + " (" + error.message + ")");
                                     if (attempt === 10) throw error;
                                     await pause(1500);
                                 }
