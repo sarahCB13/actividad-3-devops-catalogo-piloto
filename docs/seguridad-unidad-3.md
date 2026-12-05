@@ -12,6 +12,8 @@ El job [Seguridad con SonarQube](https://github.com/sarahCB13/actividad-3-devops
 | Vulnerabilidades en dependencias npm | 0 |
 | Vulnerabilidades altas y críticas en npm | 0 |
 
+La [captura del reanálisis local](evidencias/unidad-3/sonarqube-puerta-calidad.jpg) muestra la puerta aprobada y las dos incidencias abiertas de mantenibilidad. Corresponde a `ea17166`.
+
 ## Hallazgos y recomendaciones
 
 | Hallazgo | Acción recomendada |

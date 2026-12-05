@@ -39,7 +39,9 @@ La [ejecución de `f8db0c8`](https://github.com/sarahCB13/actividad-3-devops-cat
 
 La puerta de calidad pasó. SonarQube reportó dos incidencias de calidad y accesibilidad y cero puntos sensibles de seguridad. npm audit reportó cero vulnerabilidades en las dependencias evaluadas. El [informe de seguridad](seguridad-unidad-3.md) describe cada hallazgo, su recomendación y la ubicación de los archivos originales.
 
-**TODO — captura de SonarQube.** Guardar `evidencias/unidad-3/sonarqube-puerta-calidad.png` con la puerta aprobada y las dos incidencias, y enlazarla aquí. El workflow archiva resultados JSON y Markdown, y actualmente no captura esta pantalla.
+La captura corresponde a un reanálisis local del commit `ea17166` con SonarQube Community Build. La vista **Overall Code** muestra la puerta **Passed** y dos incidencias abiertas de mantenibilidad. SonarQube no recibió un informe de cobertura en este análisis. El XML JUnit conserva el resultado de las pruebas de CI.
+
+![SonarQube muestra Quality Gate Passed y dos incidencias abiertas de mantenibilidad en unidad-3](evidencias/unidad-3/sonarqube-puerta-calidad.jpg)
 
 ## Monitoreo
 
@@ -58,7 +60,9 @@ La regla **Catálogo sin pods listos** evalúa la disponibilidad cada 30 segundo
 
 La regla se comprobó en Docker Desktop. Se redujo el catálogo local a cero réplicas, se verificó el estado **Alerting** y, al restaurar una réplica, se confirmó el regreso a **Normal**. El [registro de la prueba](evidencias/unidad-3/prueba-alerta-local.json) conserva los estados y las horas en UTC.
 
-**TODO — captura de Grafana Alerting.** Guardar `evidencias/unidad-3/grafana-alerting.png` con la transición **Alerting → Normal** y enlazarla aquí. `lab/capture.py` captura el dashboard y exporta la definición de la regla, sin capturar su historial.
+En la repetición del 5 de diciembre de 2026, el historial registró **Alerting** a las 10:47:30 y el retorno a **Normal** a las 10:48:00, hora de Bogotá, tras restaurar una réplica.
+
+![Historial de Grafana de la regla Catálogo sin pods listos con Alerting a las 10:47:30 y Normal a las 10:48:00](evidencias/unidad-3/grafana-alerting.jpg)
 
 ## Reproducción local
 
