@@ -1,10 +1,10 @@
 Started by user laboratorio
-Checking out git https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto.git into /var/jenkins_home/workspace/catalogo-u3@script/dc33dea6bf041ecb469e68cfa0311dc74f7366b6c832cf085fc58b2a381f3808 to read Jenkinsfile
+Checking out git https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto.git into /var/jenkins_home/workspace/catalogo-u3@script/f4f75c1632b906b896e15b771989059a01b1e0d2aa249d3497758777a2ccd55e to read Jenkinsfile
 The recommended git tool is: NONE
 No credentials specified
 Cloning the remote Git repository
 Cloning repository https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto.git
- > git init /var/jenkins_home/workspace/catalogo-u3@script/dc33dea6bf041ecb469e68cfa0311dc74f7366b6c832cf085fc58b2a381f3808 # timeout=10
+ > git init /var/jenkins_home/workspace/catalogo-u3@script/f4f75c1632b906b896e15b771989059a01b1e0d2aa249d3497758777a2ccd55e # timeout=10
 Fetching upstream changes from https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto.git
  > git --version # timeout=10
  > git --version # 'git version 2.47.3'
@@ -12,11 +12,11 @@ Fetching upstream changes from https://github.com/sarahCB13/actividad-3-devops-c
  > git config remote.origin.url https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto.git # timeout=10
  > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
 Avoid second fetch
- > git rev-parse 8d35f8cd7d8faffa2bdeae94befd3dc6e29c2b27^{commit} # timeout=10
-Checking out Revision 8d35f8cd7d8faffa2bdeae94befd3dc6e29c2b27 (detached)
+ > git rev-parse af88ad16284b11518968d9c6283405e9ed8c3c51^{commit} # timeout=10
+Checking out Revision af88ad16284b11518968d9c6283405e9ed8c3c51 (detached)
  > git config core.sparsecheckout # timeout=10
- > git checkout -f 8d35f8cd7d8faffa2bdeae94befd3dc6e29c2b27 # timeout=10
-Commit message: "Actualiza documentación de la Unidad 3"
+ > git checkout -f af88ad16284b11518968d9c6283405e9ed8c3c51 # timeout=10
+Commit message: "Refuerza la verificación del despliegue y actualiza evidencias"
 First time build. Skipping changelog.
 [Pipeline] Start of Pipeline
 [Pipeline] node
@@ -33,27 +33,27 @@ Timeout set to expire in 20 min
 [Pipeline] { (Clonar y verificar revisión)
 [Pipeline] deleteDir
 [Pipeline] checkout
-[2026-12-04T02:54:51.398Z] The recommended git tool is: NONE
-[2026-12-04T02:54:51.400Z] No credentials specified
-[2026-12-04T02:54:51.401Z] Cloning the remote Git repository
-[2026-12-04T02:54:51.401Z] Cloning repository https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto.git
-[2026-12-04T02:54:51.402Z]  > git init /var/jenkins_home/workspace/catalogo-u3 # timeout=10
-[2026-12-04T02:54:51.410Z] Fetching upstream changes from https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto.git
-[2026-12-04T02:54:51.410Z]  > git --version # timeout=10
-[2026-12-04T02:54:51.415Z]  > git --version # 'git version 2.47.3'
-[2026-12-04T02:54:51.416Z]  > git fetch --tags --force --progress -- https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto.git +refs/heads/*:refs/remotes/origin/* # timeout=10
-[2026-12-04T02:54:51.910Z]  > git config remote.origin.url https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto.git # timeout=10
-[2026-12-04T02:54:51.913Z]  > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
-[2026-12-04T02:54:51.918Z] Avoid second fetch
-[2026-12-04T02:54:51.919Z]  > git rev-parse 8d35f8cd7d8faffa2bdeae94befd3dc6e29c2b27^{commit} # timeout=10
-[2026-12-04T02:54:51.922Z] Checking out Revision 8d35f8cd7d8faffa2bdeae94befd3dc6e29c2b27 (detached)
-[2026-12-04T02:54:51.923Z]  > git config core.sparsecheckout # timeout=10
-[2026-12-04T02:54:51.925Z]  > git checkout -f 8d35f8cd7d8faffa2bdeae94befd3dc6e29c2b27 # timeout=10
-[2026-12-04T02:54:51.938Z] Commit message: "Actualiza documentación de la Unidad 3"
+[2026-12-05T15:24:10.473Z] The recommended git tool is: NONE
+[2026-12-05T15:24:10.473Z] No credentials specified
+[2026-12-05T15:24:10.474Z] Cloning the remote Git repository
+[2026-12-05T15:24:10.474Z] Cloning repository https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto.git
+[2026-12-05T15:24:10.474Z]  > git init /var/jenkins_home/workspace/catalogo-u3 # timeout=10
+[2026-12-05T15:24:10.480Z] Fetching upstream changes from https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto.git
+[2026-12-05T15:24:10.480Z]  > git --version # timeout=10
+[2026-12-05T15:24:10.487Z]  > git --version # 'git version 2.47.3'
+[2026-12-05T15:24:10.487Z]  > git fetch --tags --force --progress -- https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-05T15:24:10.709Z]  > git config remote.origin.url https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto.git # timeout=10
+[2026-12-05T15:24:10.712Z]  > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-05T15:24:10.715Z] Avoid second fetch
+[2026-12-05T15:24:10.715Z]  > git rev-parse af88ad16284b11518968d9c6283405e9ed8c3c51^{commit} # timeout=10
+[2026-12-05T15:24:10.718Z] Checking out Revision af88ad16284b11518968d9c6283405e9ed8c3c51 (detached)
+[2026-12-05T15:24:10.718Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-05T15:24:10.720Z]  > git checkout -f af88ad16284b11518968d9c6283405e9ed8c3c51 # timeout=10
+[2026-12-05T15:24:10.732Z] Commit message: "Refuerza la verificación del despliegue y actualiza evidencias"
 [Pipeline] script
 [Pipeline] {
 [Pipeline] sh
-[2026-12-04T02:54:52.259Z] + git rev-parse HEAD
+[2026-12-05T15:24:11.039Z] + git rev-parse HEAD
 [Pipeline] }
 [Pipeline] // script
 [Pipeline] }
@@ -61,143 +61,160 @@ Timeout set to expire in 20 min
 [Pipeline] stage
 [Pipeline] { (Construir imagen Docker)
 [Pipeline] sh
-[2026-12-04T02:54:52.605Z] + docker build --label org.opencontainers.image.revision=8d35f8cd7d8faffa2bdeae94befd3dc6e29c2b27 --tag catalogo-local:sha-8d35f8cd7d8faffa2bdeae94befd3dc6e29c2b27 .
-[2026-12-04T02:54:52.856Z] #0 building with "default" instance using docker driver
-[2026-12-04T02:54:52.856Z]
-[2026-12-04T02:54:52.856Z] #1 [internal] load build definition from Dockerfile
-[2026-12-04T02:54:52.856Z] #1 transferring dockerfile: 408B done
-[2026-12-04T02:54:52.856Z] #1 DONE 0.0s
-[2026-12-04T02:54:52.856Z]
-[2026-12-04T02:54:52.856Z] #2 [internal] load metadata for docker.io/library/node:24-bookworm-slim
-[2026-12-04T02:54:53.107Z] #2 DONE 0.5s
-[2026-12-04T02:54:53.358Z]
-[2026-12-04T02:54:53.358Z] #3 [internal] load .dockerignore
-[2026-12-04T02:54:53.358Z] #3 transferring context: 136B done
-[2026-12-04T02:54:53.358Z] #3 DONE 0.0s
-[2026-12-04T02:54:53.358Z]
-[2026-12-04T02:54:53.358Z] #4 [internal] load build context
-[2026-12-04T02:54:53.358Z] #4 transferring context: 9.29kB done
-[2026-12-04T02:54:53.358Z] #4 DONE 0.0s
-[2026-12-04T02:54:53.358Z]
-[2026-12-04T02:54:53.358Z] #5 [build 1/7] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
-[2026-12-04T02:54:53.358Z] #5 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f done
-[2026-12-04T02:54:53.358Z] #5 sha256:8e12e31d005d7c14673383bdc64449a483168ec397230792c493fce5c28013e8 1.93kB / 1.93kB done
-[2026-12-04T02:54:53.358Z] #5 sha256:223d29a9310af711a8ce0f8c735f6388794920047b3e6f61aed2edf8ef0f08cf 6.71kB / 6.71kB done
-[2026-12-04T02:54:53.358Z] #5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0B / 28.25MB 0.1s
-[2026-12-04T02:54:53.358Z] #5 sha256:6eea7ad2630a50dadd2a15ab97fd309b361344b4ded59f28f811551626d52b45 0B / 3.31kB 0.1s
-[2026-12-04T02:54:53.358Z] #5 sha256:6cf912a7a325f565f74ae60cf0dd02d2750fddb4a1a1f47114ae7988a8f41eb8 0B / 51.27MB 0.1s
-[2026-12-04T02:54:53.358Z] #5 sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 3.93kB / 3.93kB done
-[2026-12-04T02:54:53.359Z] #5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 0.3s
-[2026-12-04T02:54:53.359Z] #5 sha256:6eea7ad2630a50dadd2a15ab97fd309b361344b4ded59f28f811551626d52b45 3.31kB / 3.31kB 0.1s done
-[2026-12-04T02:54:53.359Z] #5 sha256:6cf912a7a325f565f74ae60cf0dd02d2750fddb4a1a1f47114ae7988a8f41eb8 12.58MB / 51.27MB 0.3s
-[2026-12-04T02:54:53.359Z] #5 sha256:c7862c65d490aa90c80014fb8afe6066df74cdc29d11e40719be50007544a459 1.71MB / 1.71MB 0.3s
-[2026-12-04T02:54:53.610Z] #5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 0.4s done
-[2026-12-04T02:54:53.610Z] #5 sha256:6cf912a7a325f565f74ae60cf0dd02d2750fddb4a1a1f47114ae7988a8f41eb8 49.28MB / 51.27MB 0.4s
-[2026-12-04T02:54:53.610Z] #5 sha256:c7862c65d490aa90c80014fb8afe6066df74cdc29d11e40719be50007544a459 1.71MB / 1.71MB 0.4s done
-[2026-12-04T02:54:53.610Z] #5 sha256:f9db264c01c1854c1f463815cb6377a454fdce5ef506777bca08f22e572b8914 0B / 446B 0.4s
-[2026-12-04T02:54:53.610Z] #5 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4
-[2026-12-04T02:54:53.610Z] #5 sha256:f9db264c01c1854c1f463815cb6377a454fdce5ef506777bca08f22e572b8914 446B / 446B 0.5s
-[2026-12-04T02:54:53.861Z] #5 sha256:6cf912a7a325f565f74ae60cf0dd02d2750fddb4a1a1f47114ae7988a8f41eb8 51.27MB / 51.27MB 0.7s done
-[2026-12-04T02:54:53.861Z] #5 sha256:f9db264c01c1854c1f463815cb6377a454fdce5ef506777bca08f22e572b8914 446B / 446B 0.7s done
-[2026-12-04T02:54:54.413Z] #5 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0.7s done
-[2026-12-04T02:54:54.413Z] #5 extracting sha256:6eea7ad2630a50dadd2a15ab97fd309b361344b4ded59f28f811551626d52b45 done
-[2026-12-04T02:54:54.664Z] #5 extracting sha256:6cf912a7a325f565f74ae60cf0dd02d2750fddb4a1a1f47114ae7988a8f41eb8
-[2026-12-04T02:54:56.009Z] #5 extracting sha256:6cf912a7a325f565f74ae60cf0dd02d2750fddb4a1a1f47114ae7988a8f41eb8 0.9s done
-[2026-12-04T02:54:56.560Z] #5 extracting sha256:c7862c65d490aa90c80014fb8afe6066df74cdc29d11e40719be50007544a459
-[2026-12-04T02:54:56.561Z] #5 extracting sha256:c7862c65d490aa90c80014fb8afe6066df74cdc29d11e40719be50007544a459 0.0s done
-[2026-12-04T02:54:56.561Z] #5 extracting sha256:f9db264c01c1854c1f463815cb6377a454fdce5ef506777bca08f22e572b8914 done
-[2026-12-04T02:54:56.561Z] #5 DONE 3.4s
-[2026-12-04T02:54:56.561Z]
-[2026-12-04T02:54:56.561Z] #6 [build 2/7] WORKDIR /app
-[2026-12-04T02:54:56.561Z] #6 DONE 0.0s
-[2026-12-04T02:54:56.811Z]
-[2026-12-04T02:54:56.812Z] #7 [build 3/7] COPY package.json package-lock.json tsconfig.json ./
-[2026-12-04T02:54:56.812Z] #7 DONE 0.0s
-[2026-12-04T02:54:56.812Z]
-[2026-12-04T02:54:56.812Z] #8 [build 4/7] RUN npm ci
-[2026-12-04T02:54:57.363Z] #8 0.613
-[2026-12-04T02:54:57.363Z] #8 0.613 added 3 packages, and audited 4 packages in 460ms
-[2026-12-04T02:54:57.363Z] #8 0.613
-[2026-12-04T02:54:57.363Z] #8 0.613 found 0 vulnerabilities
-[2026-12-04T02:54:57.363Z] #8 0.614 npm notice
-[2026-12-04T02:54:57.363Z] #8 0.614 npm notice New major version of npm available! 11.21.3 -> 12.2.3
-[2026-12-04T02:54:57.363Z] #8 0.614 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
-[2026-12-04T02:54:57.363Z] #8 0.614 npm notice To update run: npm install -g npm@12.2.3
-[2026-12-04T02:54:57.363Z] #8 0.614 npm notice
-[2026-12-04T02:54:57.363Z] #8 DONE 0.8s
-[2026-12-04T02:54:57.614Z]
-[2026-12-04T02:54:57.614Z] #9 [build 5/7] COPY src/ src/
-[2026-12-04T02:54:57.614Z] #9 DONE 0.0s
-[2026-12-04T02:54:57.614Z]
-[2026-12-04T02:54:57.614Z] #10 [build 6/7] COPY scripts/ scripts/
-[2026-12-04T02:54:57.614Z] #10 DONE 0.0s
-[2026-12-04T02:54:57.614Z]
-[2026-12-04T02:54:57.614Z] #11 [build 7/7] RUN npm run build
-[2026-12-04T02:54:57.614Z] #11 0.178
-[2026-12-04T02:54:57.614Z] #11 0.178 > catalogo-piloto-devops@1.0.0 build
-[2026-12-04T02:54:57.614Z] #11 0.178 > tsc -p tsconfig.json && node scripts/copy-web.mjs
-[2026-12-04T02:54:57.614Z] #11 0.178
-[2026-12-04T02:54:59.477Z] #11 DONE 1.9s
-[2026-12-04T02:54:59.477Z]
-[2026-12-04T02:54:59.477Z] #12 [stage-1 3/4] COPY --from=build /app/package.json ./
-[2026-12-04T02:54:59.477Z] #12 DONE 0.0s
-[2026-12-04T02:54:59.477Z]
-[2026-12-04T02:54:59.477Z] #13 [stage-1 4/4] COPY --from=build /app/dist/ dist/
-[2026-12-04T02:54:59.477Z] #13 DONE 0.0s
-[2026-12-04T02:54:59.477Z]
-[2026-12-04T02:54:59.477Z] #14 exporting to image
-[2026-12-04T02:54:59.477Z] #14 exporting layers
-[2026-12-04T02:55:00.028Z] #14 exporting layers 0.8s done
-[2026-12-04T02:55:00.028Z] #14 writing image sha256:95d74cbdae2d6dd1ad48ca3f6b21b52fa7433ea4f9aff0c96e9a2d0082c4effe done
-[2026-12-04T02:55:00.028Z] #14 naming to docker.io/library/catalogo-local:sha-8d35f8cd7d8faffa2bdeae94befd3dc6e29c2b27 done
-[2026-12-04T02:55:00.028Z] #14 DONE 0.8s
+[2026-12-05T15:24:11.359Z] + docker build --label org.opencontainers.image.revision=af88ad16284b11518968d9c6283405e9ed8c3c51 --tag catalogo-local:sha-af88ad16284b11518968d9c6283405e9ed8c3c51 .
+[2026-12-05T15:24:11.610Z] #0 building with "default" instance using docker driver
+[2026-12-05T15:24:11.610Z]
+[2026-12-05T15:24:11.610Z] #1 [internal] load build definition from Dockerfile
+[2026-12-05T15:24:11.610Z] #1 transferring dockerfile: 408B done
+[2026-12-05T15:24:11.610Z] #1 DONE 0.0s
+[2026-12-05T15:24:11.610Z]
+[2026-12-05T15:24:11.610Z] #2 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+[2026-12-05T15:24:11.610Z] #2 DONE 0.3s
+[2026-12-05T15:24:11.861Z]
+[2026-12-05T15:24:11.861Z] #3 [internal] load .dockerignore
+[2026-12-05T15:24:11.861Z] #3 transferring context: 136B done
+[2026-12-05T15:24:11.861Z] #3 DONE 0.0s
+[2026-12-05T15:24:11.861Z]
+[2026-12-05T15:24:11.861Z] #4 [internal] load build context
+[2026-12-05T15:24:11.861Z] #4 transferring context: 9.29kB done
+[2026-12-05T15:24:11.861Z] #4 DONE 0.0s
+[2026-12-05T15:24:11.861Z]
+[2026-12-05T15:24:11.861Z] #5 [build 1/7] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+[2026-12-05T15:24:11.861Z] #5 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f done
+[2026-12-05T15:24:11.861Z] #5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 7.34MB / 28.25MB 0.1s
+[2026-12-05T15:24:11.861Z] #5 sha256:6eea7ad2630a50dadd2a15ab97fd309b361344b4ded59f28f811551626d52b45 3.31kB / 3.31kB 0.0s done
+[2026-12-05T15:24:11.861Z] #5 sha256:6cf912a7a325f565f74ae60cf0dd02d2750fddb4a1a1f47114ae7988a8f41eb8 8.39MB / 51.27MB 0.1s
+[2026-12-05T15:24:11.861Z] #5 sha256:c7862c65d490aa90c80014fb8afe6066df74cdc29d11e40719be50007544a459 0B / 1.71MB 0.1s
+[2026-12-05T15:24:11.861Z] #5 sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 3.93kB / 3.93kB done
+[2026-12-05T15:24:11.861Z] #5 sha256:8e12e31d005d7c14673383bdc64449a483168ec397230792c493fce5c28013e8 1.93kB / 1.93kB done
+[2026-12-05T15:24:11.861Z] #5 sha256:223d29a9310af711a8ce0f8c735f6388794920047b3e6f61aed2edf8ef0f08cf 6.71kB / 6.71kB done
+[2026-12-05T15:24:11.861Z] #5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 27.26MB / 28.25MB 0.3s
+[2026-12-05T15:24:11.861Z] #5 sha256:6cf912a7a325f565f74ae60cf0dd02d2750fddb4a1a1f47114ae7988a8f41eb8 28.31MB / 51.27MB 0.3s
+[2026-12-05T15:24:11.861Z] #5 sha256:c7862c65d490aa90c80014fb8afe6066df74cdc29d11e40719be50007544a459 1.71MB / 1.71MB 0.1s done
+[2026-12-05T15:24:11.861Z] #5 sha256:f9db264c01c1854c1f463815cb6377a454fdce5ef506777bca08f22e572b8914 446B / 446B 0.1s done
+[2026-12-05T15:24:12.112Z] #5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 0.3s done
+[2026-12-05T15:24:12.112Z] #5 sha256:6cf912a7a325f565f74ae60cf0dd02d2750fddb4a1a1f47114ae7988a8f41eb8 38.80MB / 51.27MB 0.4s
+[2026-12-05T15:24:12.112Z] #5 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0.1s
+[2026-12-05T15:24:12.112Z] #5 sha256:6cf912a7a325f565f74ae60cf0dd02d2750fddb4a1a1f47114ae7988a8f41eb8 48.23MB / 51.27MB 0.5s
+[2026-12-05T15:24:12.363Z] #5 sha256:6cf912a7a325f565f74ae60cf0dd02d2750fddb4a1a1f47114ae7988a8f41eb8 51.27MB / 51.27MB 0.5s done
+[2026-12-05T15:24:12.614Z] #5 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0.6s done
+[2026-12-05T15:24:12.614Z] #5 extracting sha256:6eea7ad2630a50dadd2a15ab97fd309b361344b4ded59f28f811551626d52b45 done
+[2026-12-05T15:24:12.614Z] #5 extracting sha256:6cf912a7a325f565f74ae60cf0dd02d2750fddb4a1a1f47114ae7988a8f41eb8 0.1s
+[2026-12-05T15:24:13.525Z] #5 extracting sha256:6cf912a7a325f565f74ae60cf0dd02d2750fddb4a1a1f47114ae7988a8f41eb8 0.8s done
+[2026-12-05T15:24:13.525Z] #5 extracting sha256:c7862c65d490aa90c80014fb8afe6066df74cdc29d11e40719be50007544a459 0.0s done
+[2026-12-05T15:24:13.525Z] #5 extracting sha256:f9db264c01c1854c1f463815cb6377a454fdce5ef506777bca08f22e572b8914 done
+[2026-12-05T15:24:13.525Z] #5 DONE 1.8s
+[2026-12-05T15:24:13.525Z]
+[2026-12-05T15:24:13.525Z] #6 [build 2/7] WORKDIR /app
+[2026-12-05T15:24:13.525Z] #6 DONE 0.1s
+[2026-12-05T15:24:13.777Z]
+[2026-12-05T15:24:13.777Z] #7 [build 3/7] COPY package.json package-lock.json tsconfig.json ./
+[2026-12-05T15:24:13.777Z] #7 DONE 0.0s
+[2026-12-05T15:24:13.777Z]
+[2026-12-05T15:24:13.777Z] #8 [build 4/7] RUN npm ci
+[2026-12-05T15:24:14.328Z] #8 0.566
+[2026-12-05T15:24:14.328Z] #8 0.566 added 3 packages, and audited 4 packages in 441ms
+[2026-12-05T15:24:14.328Z] #8 0.566
+[2026-12-05T15:24:14.328Z] #8 0.566 found 0 vulnerabilities
+[2026-12-05T15:24:14.328Z] #8 0.567 npm notice
+[2026-12-05T15:24:14.328Z] #8 0.567 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+[2026-12-05T15:24:14.328Z] #8 0.567 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+[2026-12-05T15:24:14.328Z] #8 0.567 npm notice To update run: npm install -g npm@12.2.3
+[2026-12-05T15:24:14.328Z] #8 0.567 npm notice
+[2026-12-05T15:24:14.328Z] #8 DONE 0.6s
+[2026-12-05T15:24:14.328Z]
+[2026-12-05T15:24:14.328Z] #9 [build 5/7] COPY src/ src/
+[2026-12-05T15:24:14.328Z] #9 DONE 0.0s
+[2026-12-05T15:24:14.328Z]
+[2026-12-05T15:24:14.328Z] #10 [build 6/7] COPY scripts/ scripts/
+[2026-12-05T15:24:14.328Z] #10 DONE 0.0s
+[2026-12-05T15:24:14.328Z]
+[2026-12-05T15:24:14.328Z] #11 [build 7/7] RUN npm run build
+[2026-12-05T15:24:14.328Z] #11 0.143
+[2026-12-05T15:24:14.328Z] #11 0.143 > catalogo-piloto-devops@1.0.0 build
+[2026-12-05T15:24:14.328Z] #11 0.143 > tsc -p tsconfig.json && node scripts/copy-web.mjs
+[2026-12-05T15:24:14.328Z] #11 0.143
+[2026-12-05T15:24:16.191Z] #11 DONE 1.8s
+[2026-12-05T15:24:16.191Z]
+[2026-12-05T15:24:16.191Z] #12 [stage-1 3/4] COPY --from=build /app/package.json ./
+[2026-12-05T15:24:16.191Z] #12 DONE 0.0s
+[2026-12-05T15:24:16.191Z]
+[2026-12-05T15:24:16.191Z] #13 [stage-1 4/4] COPY --from=build /app/dist/ dist/
+[2026-12-05T15:24:16.191Z] #13 DONE 0.0s
+[2026-12-05T15:24:16.191Z]
+[2026-12-05T15:24:16.191Z] #14 exporting to image
+[2026-12-05T15:24:16.191Z] #14 exporting layers 0.0s done
+[2026-12-05T15:24:16.191Z] #14 writing image sha256:b0f343640b559c52808bd70085d5660093bf94f0359e91774402ba2896b949c0 done
+[2026-12-05T15:24:16.191Z] #14 naming to docker.io/library/catalogo-local:sha-af88ad16284b11518968d9c6283405e9ed8c3c51 done
+[2026-12-05T15:24:16.191Z] #14 DONE 0.0s
 [Pipeline] }
 [Pipeline] // stage
 [Pipeline] stage
 [Pipeline] { (Desplegar en Kubernetes)
 [Pipeline] sh
-[2026-12-04T02:55:00.340Z] + kind load docker-image catalogo-local:sha-8d35f8cd7d8faffa2bdeae94befd3dc6e29c2b27 --name unidad3
-[2026-12-04T02:55:00.340Z] Image: "catalogo-local:sha-8d35f8cd7d8faffa2bdeae94befd3dc6e29c2b27" with ID "sha256:95d74cbdae2d6dd1ad48ca3f6b21b52fa7433ea4f9aff0c96e9a2d0082c4effe" not yet present on node "unidad3-control-plane", loading...
-[2026-12-04T02:55:06.823Z] + kubectl create namespace unidad3 --dry-run=client -o yaml
-[2026-12-04T02:55:06.823Z] + kubectl apply -f -
-[2026-12-04T02:55:06.823Z] namespace/unidad3 created
-[2026-12-04T02:55:06.823Z] + kubectl kustomize deploy/catalog
-[2026-12-04T02:55:06.823Z] + sed s|catalogo-local:bootstrap|catalogo-local:sha-8d35f8cd7d8faffa2bdeae94befd3dc6e29c2b27|g
-[2026-12-04T02:55:06.823Z] + kubectl apply -f -
-[2026-12-04T02:55:07.074Z] service/catalogo created
-[2026-12-04T02:55:07.074Z] deployment.apps/catalogo created
-[2026-12-04T02:55:07.074Z] + kubectl -n unidad3 rollout status deployment/catalogo --timeout=180s
-[2026-12-04T02:55:07.074Z] Waiting for deployment "catalogo" rollout to finish: 0 of 1 updated replicas are available...
-[2026-12-04T02:55:07.625Z] deployment "catalogo" successfully rolled out
-[2026-12-04T02:55:07.876Z] + kubectl -n unidad3 get pods -l app=catalogo -o wide
-[2026-12-04T02:55:07.876Z] NAME                      READY   STATUS    RESTARTS   AGE   IP           NODE                    NOMINATED NODE   READINESS GATES
-[2026-12-04T02:55:07.876Z] catalogo-549546fc-khsdz   1/1     Running   0          1s    10.244.0.5   unidad3-control-plane   <none>           <none>
+[2026-12-05T15:24:16.494Z] + kind load docker-image catalogo-local:sha-af88ad16284b11518968d9c6283405e9ed8c3c51 --name unidad3
+[2026-12-05T15:24:16.494Z] Image: "catalogo-local:sha-af88ad16284b11518968d9c6283405e9ed8c3c51" with ID "sha256:b0f343640b559c52808bd70085d5660093bf94f0359e91774402ba2896b949c0" not yet present on node "unidad3-control-plane", loading...
+[2026-12-05T15:24:20.619Z] + + kubectl create namespace unidad3 --dry-run=clientkubectl -o apply yaml -f
+[2026-12-05T15:24:20.619Z]  -
+[2026-12-05T15:24:20.619Z] namespace/unidad3 created
+[2026-12-05T15:24:20.619Z] + kubectl kustomize deploy/catalog
+[2026-12-05T15:24:20.619Z] + + kubectlsed apply s|catalogo-local:bootstrap|catalogo-local:sha-af88ad16284b11518968d9c6283405e9ed8c3c51|g -f
+[2026-12-05T15:24:20.619Z]  -
+[2026-12-05T15:24:20.619Z] service/catalogo created
+[2026-12-05T15:24:20.619Z] deployment.apps/catalogo created
+[2026-12-05T15:24:20.619Z] + kubectl -n unidad3 rollout status deployment/catalogo --timeout=180s
+[2026-12-05T15:24:20.620Z] Waiting for deployment "catalogo" rollout to finish: 0 of 1 updated replicas are available...
+[2026-12-05T15:24:21.963Z] deployment "catalogo" successfully rolled out
+[2026-12-05T15:24:21.964Z] + kubectl -n unidad3 get pods -l app=catalogo -o wide
+[2026-12-05T15:24:21.964Z] NAME                        READY   STATUS    RESTARTS   AGE   IP           NODE                    NOMINATED NODE   READINESS GATES
+[2026-12-05T15:24:21.964Z] catalogo-567d47899d-g74rd   1/1     Running   0          1s    10.244.0.5   unidad3-control-plane   <none>           <none>
 [Pipeline] }
 [Pipeline] // stage
 [Pipeline] stage
 [Pipeline] { (Verificar servicio)
+[Pipeline] timeout
+[2026-12-05T15:24:22.008Z] Timeout set to expire in 30 sec
+[Pipeline] {
 [Pipeline] sh
-[2026-12-04T02:55:08.185Z] + kubectl -n unidad3 exec deployment/catalogo -- node --input-type=module -e
-[2026-12-04T02:55:08.185Z]                         const base = "http://catalogo:3000";
-[2026-12-04T02:55:08.185Z]                         const { setTimeout: pause } = await import("node:timers/promises");
-[2026-12-04T02:55:08.185Z]                         async function request(path) {
-[2026-12-04T02:55:08.185Z]                             for (let attempt = 1; ; attempt++) {
-[2026-12-04T02:55:08.185Z]                                 try {
-[2026-12-04T02:55:08.185Z]                                     return await fetch(base + path, { signal: AbortSignal.timeout(2000) });
-[2026-12-04T02:55:08.185Z]                                 } catch (error) {
-[2026-12-04T02:55:08.185Z]                                     if (attempt === 10) throw error;
-[2026-12-04T02:55:08.185Z]                                     await pause(1500);
-[2026-12-04T02:55:08.185Z]                                 }
-[2026-12-04T02:55:08.185Z]                             }
-[2026-12-04T02:55:08.185Z]                         }
-[2026-12-04T02:55:08.185Z]                         const health = await request("/health");
-[2026-12-04T02:55:08.185Z]                         const catalog = await request("/api/products?category=ropa");
-[2026-12-04T02:55:08.185Z]                         if (!health.ok || (await health.json()).status !== "ok" || !catalog.ok) process.exit(1);
-[2026-12-04T02:55:08.185Z]                         const products = await catalog.json();
-[2026-12-04T02:55:08.185Z]                         if (!products.length || products.some(product => product.category !== "ropa")) process.exit(1);
-[2026-12-04T02:55:08.185Z]                         console.log("Verificación OK: /health y /api/products?category=ropa");
-[2026-12-04T02:55:08.185Z]
-[2026-12-04T02:55:08.436Z] Verificación OK: /health y /api/products?category=ropa
+[2026-12-05T15:24:22.275Z] + echo Esperando un endpoint listo del Service catalogo (máximo 30 s).
+[2026-12-05T15:24:22.275Z] Esperando un endpoint listo del Service catalogo (máximo 30 s).
+[2026-12-05T15:24:22.275Z] + :
+[2026-12-05T15:24:22.275Z] + kubectl -n unidad3 --request-timeout=3s get endpointslices -l kubernetes.io/service-name=catalogo -o jsonpath={.items[*].endpoints[?(@.conditions.ready==true)].addresses[0]}
+[2026-12-05T15:24:22.275Z] + ready=10.244.0.5
+[2026-12-05T15:24:22.275Z] + [ -n 10.244.0.5 ]
+[2026-12-05T15:24:22.275Z] + echo EndpointSlice con al menos un endpoint listo.
+[2026-12-05T15:24:22.275Z] EndpointSlice con al menos un endpoint listo.
+[2026-12-05T15:24:22.275Z] + break
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] sh
+[2026-12-05T15:24:22.552Z] + kubectl -n unidad3 exec deployment/catalogo -- node --input-type=module -e
+[2026-12-05T15:24:22.552Z]                         const base = "http://catalogo:3000";
+[2026-12-05T15:24:22.552Z]                         const { setTimeout: pause } = await import("node:timers/promises");
+[2026-12-05T15:24:22.552Z]                         async function request(path) {
+[2026-12-05T15:24:22.552Z]                             for (let attempt = 1; ; attempt++) {
+[2026-12-05T15:24:22.552Z]                                 try {
+[2026-12-05T15:24:22.552Z]                                     const response = await fetch(base + path, { signal: AbortSignal.timeout(2000) });
+[2026-12-05T15:24:22.552Z]                                     console.log(path + " intento " + attempt + "/10: HTTP " + response.status);
+[2026-12-05T15:24:22.552Z]                                     return response;
+[2026-12-05T15:24:22.552Z]                                 } catch (error) {
+[2026-12-05T15:24:22.552Z]                                     const reason = error.cause?.code ?? error.name;
+[2026-12-05T15:24:22.552Z]                                     console.error(path + " intento " + attempt + "/10: " + reason + " (" + error.message + ")");
+[2026-12-05T15:24:22.552Z]                                     if (attempt === 10) throw error;
+[2026-12-05T15:24:22.552Z]                                     await pause(1500);
+[2026-12-05T15:24:22.552Z]                                 }
+[2026-12-05T15:24:22.552Z]                             }
+[2026-12-05T15:24:22.552Z]                         }
+[2026-12-05T15:24:22.552Z]                         const health = await request("/health");
+[2026-12-05T15:24:22.552Z]                         const catalog = await request("/api/products?category=ropa");
+[2026-12-05T15:24:22.552Z]                         if (!health.ok || (await health.json()).status !== "ok" || !catalog.ok) process.exit(1);
+[2026-12-05T15:24:22.552Z]                         const products = await catalog.json();
+[2026-12-05T15:24:22.552Z]                         if (!products.length || products.some(product => product.category !== "ropa")) process.exit(1);
+[2026-12-05T15:24:22.552Z]                         console.log("Verificación OK: /health y /api/products?category=ropa");
+[2026-12-05T15:24:22.552Z]
+[2026-12-05T15:24:22.803Z] /health intento 1/10: HTTP 200
+[2026-12-05T15:24:22.803Z] /api/products?category=ropa intento 1/10: HTTP 200
+[2026-12-05T15:24:22.803Z] Verificación OK: /health y /api/products?category=ropa
 [Pipeline] }
 [Pipeline] // stage
 [Pipeline] }

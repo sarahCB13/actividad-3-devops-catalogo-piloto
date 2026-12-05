@@ -27,11 +27,11 @@ La [ejecución de GitHub Actions](https://github.com/sarahCB13/actividad-3-devop
 
 ![GitHub Actions muestra la compilación, las pruebas y la validación completadas](evidencias/unidad-3/github-actions-ci.png)
 
-La [ejecución exitosa 47254793029](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/47254793029), del commit `8d35f8c`, verificó el despliegue en el [job Jenkins, Kubernetes y Grafana](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/47254793029/job/144779964623). La compilación construyó la imagen del SHA aprobado y Kubernetes dejó una réplica disponible. Las capturas y registros se conservan en `evidencia-jenkins-grafana` y las capturas de la entrega también están versionadas.
+La [ejecución exitosa 47535685303](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/47535685303), del commit `af88ad1`, verificó el despliegue en el [job Jenkins, Kubernetes y Grafana](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/47535685303/job/145722951450). La compilación construyó la imagen del SHA aprobado y Kubernetes dejó una réplica disponible. Las capturas y registros se conservan en `evidencia-jenkins-grafana` y las capturas de la entrega también están versionadas.
 
 ![Jenkins muestra las cuatro etapas del despliegue](evidencias/unidad-3/jenkins-etapas.png)
 
-La [consola de Jenkins](evidencias/unidad-3/jenkins-consola.txt) registra el SHA, el rollout, la verificación del servicio y el resultado `SUCCESS`.
+La [consola de Jenkins](evidencias/unidad-3/jenkins-consola.txt) registra el SHA, el rollout, el EndpointSlice listo y el resultado `SUCCESS`. Salud y filtro devolvieron HTTP 200 en el primer intento.
 
 La [ejecución de `f8db0c8`](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/actions/runs/47251915899) falló de forma intermitente en **Verificar servicio**. Se corrigió en [`e718217`](https://github.com/sarahCB13/actividad-3-devops-catalogo-piloto/commit/e7182172ecbdb8b6805a25a25479ecfc1c7bef7b) con reintentos acotados. La [propuesta de postmortem de la Actividad 2](propuesta-postmortem.md) documenta la hipótesis y la verificación posterior.
 
